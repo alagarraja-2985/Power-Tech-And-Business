@@ -23,7 +23,7 @@ const views={
 };
 function render(){
  const d=document.documentElement;d.lang=lang;d.dir=i()?'rtl':'ltr';d.dataset.theme=theme;
- document.title=`${C.name[lang]} | ${t(page==='index'?'home':page)}`;
+ document.title=`${t(page==='index'?'home':page)} | ${C.name[lang]} | ${i()?'مسقط':'Muscat, Oman'}`;
  document.querySelector('header').innerHTML=`<a class="brand" href="index.html"><img src="${C.logo}" alt="" onerror="this.remove()"><b>${C.name[lang]}</b></a><button id="menu" aria-label="Menu">☰</button><nav>${['home','about','services','gallery','contact'].map(k=>{const f=k==='home'?'index':k;return `<a href="${f}.html" class="${f===page?'on':''}">${t(k)}</a>`}).join('')}</nav><button id="lg">${i()?'English':'العربية'}</button><button id="th" aria-label="Light / dark">${theme==='dark'?'☀':'☾'}</button>`;
  document.querySelector('main').innerHTML=views[page]();
  document.querySelector('footer').innerHTML=`<b>${C.name[lang]}</b><span>${C.address[lang]}</span>${C.crNumber?`<span>${t('cr')}: ${C.crNumber}</span>`:''}<a href="privacy.html">${t('privacy')}</a><span class="copy">Copyright © ${new Date().getFullYear()} ${C.name[lang]}</span><a class="float" href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">${t('wa')}</a>`;
